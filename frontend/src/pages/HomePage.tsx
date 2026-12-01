@@ -27,7 +27,7 @@ export function HomePage() {
   return (
     <CustomerLayout>
       {/* Mobile Hero: Pure full-fit 16:9 Video with Zero Text */}
-      <section className="md:hidden bg-[#101D35] overflow-hidden">
+      <section className="md:hidden bg-[#F8F7F3] overflow-hidden">
         <video
           src="/videos/hero-cab.mp4"
           autoPlay
@@ -35,12 +35,12 @@ export function HomePage() {
           loop
           playsInline
           preload="auto"
-          className="w-full aspect-video object-cover block bg-[#101D35]"
+          className="w-full aspect-video object-cover block bg-[#F8F7F3]"
         />
       </section>
 
       {/* Mobile Search Widget directly below hero video */}
-      <section className="md:hidden px-4 pt-4">
+      <section className="md:hidden px-4 pt-">
         <BookingSearchWidget />
       </section>
 

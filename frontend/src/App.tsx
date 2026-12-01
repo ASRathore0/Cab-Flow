@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { MetaProvider } from './context/MetaContext';
 import { HomePage } from './pages/HomePage';
@@ -62,11 +62,24 @@ function ProtectedRoute({
   return <>{children}</>;
 }
 
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [pathname, search]);
+
+  return null;
+}
+
 export function App() {
   return (
     <AuthProvider>
       <MetaProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             {/* Customer Public Website */}
             <Route path="/" element={<HomePage />} />

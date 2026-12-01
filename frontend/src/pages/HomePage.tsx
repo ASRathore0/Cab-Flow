@@ -42,7 +42,7 @@ export function HomePage() {
       </section>
 
       {/* Mobile Search Widget directly below hero video */}
-      <section className="md:hidden px-4 pt-1">
+      <section className="md:hidden px-4 pt-">
         <BookingSearchWidget />
       </section>
 

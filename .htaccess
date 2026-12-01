@@ -1,8 +1,8 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Block direct web access to environment files, git, and Laravel internals
-    RewriteRule ^(\.env|\.git|deploy-hostinger\.sh|backend/(app|bootstrap|config|database|resources|routes|storage|tests|vendor|\.env)) - [F,L]
+    # Block direct web access to environment files, git, sql dumps, and Laravel internals
+    RewriteRule ^(\.env|\.git|database_cabflow\.sql|deploy-hostinger\.sh|backend/(app|bootstrap|config|database|resources|routes|storage|tests|vendor|\.env)) - [F,L]
 
     # Forward all requests into Laravel public directory
     RewriteCond %{REQUEST_URI} !^/backend/public/

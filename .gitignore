@@ -15,11 +15,6 @@ backend/bootstrap/cache/*.php
 !backend/bootstrap/cache/.gitignore
 backend/public/hot
 backend/public/storage
-backend/public/assets/
-backend/public/images/
-backend/public/videos/
-backend/public/index.html
-backend/public/favicon.svg
 backend/database/*.sqlite
 
 # Frontend React/Vite

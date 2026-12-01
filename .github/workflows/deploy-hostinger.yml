@@ -48,7 +48,9 @@ jobs:
           rm -f deploy_pkg/backend/.env
 
       - name: Deploy to Hostinger via FTPS
-        if: ${{ secrets.HOSTINGER_FTP_SERVER != '' }}
+        if: env.FTP_SERVER != ''
+        env:
+          FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_FTP_SERVER }}

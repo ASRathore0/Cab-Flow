@@ -1,0 +1,64 @@
+name: Deploy Sunny Taxi Services to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build React Frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, pdo_mysql, openssl, gd, curl, zip, fileinfo
+
+      - name: Install Laravel Production Dependencies
+        working-directory: backend
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: Bundle React Build into backend/public
+        run: cp -rf frontend/dist/. backend/public/
+
+      - name: Prepare Deploy Package
+        run: |
+          mkdir -p deploy_pkg
+          cp -r backend deploy_pkg/backend
+          cp .htaccess deploy_pkg/.htaccess
+          rm -f deploy_pkg/backend/.env
+
+      - name: Deploy to Hostinger via FTPS
+        if: ${{ secrets.HOSTINGER_FTP_SERVER != '' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          local-dir: ./deploy_pkg/
+          server-dir: ${{ secrets.HOSTINGER_SERVER_DIR || '/public_html/' }}
+          exclude: |
+            **/.git*
+            **/backend/.env
+            **/backend/storage/logs/**
+            **/backend/storage/framework/sessions/**
+            **/backend/storage/framework/cache/**

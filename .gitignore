@@ -1,0 +1,30 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Backend Laravel
+backend/vendor/
+backend/.env
+backend/.env.backup
+backend/.env.production
+backend/storage/*.key
+backend/storage/logs/*.log
+backend/bootstrap/cache/*.php
+!backend/bootstrap/cache/.gitignore
+backend/public/hot
+backend/public/storage
+backend/public/assets/
+backend/public/images/
+backend/public/videos/
+backend/public/index.html
+backend/public/favicon.svg
+backend/database/*.sqlite
+
+# Frontend React/Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+*.log

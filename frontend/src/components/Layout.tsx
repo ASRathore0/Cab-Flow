@@ -149,7 +149,7 @@ export function CustomerLayout({ children, hideBottomNav = false }: { children: 
       </header>
 
       {/* Main Content */}
-      <main className={`flex-1 ${hideBottomNav ? '' : 'pb-20 md:pb-0'}`}>{children}</main>
+      <main className={`flex-1 ${hideBottomNav ? '' : 'pb-24 md:pb-0'}`}>{children}</main>
 
       {/* Footer */}
       <footer className="bg-[#101D35] text-slate-300 pt-12 pb-24 md:pb-10 no-print">
@@ -220,9 +220,9 @@ export function CustomerLayout({ children, hideBottomNav = false }: { children: 
         </div>
       </footer>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile Floating Bottom Navigation */}
       {!hideBottomNav && (
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E9EAE7] grid grid-cols-4 h-16 px-1 shadow-[0_-4px_16px_rgba(16,29,53,0.06)] no-print">
+        <nav className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E9EAE7] grid grid-cols-4 h-16 px-2 shadow-[0_10px_30px_rgba(16,29,53,0.16)] no-print">
           {[
             { to: '/', label: 'Home', icon: Home },
             { to: '/search', label: 'Search', icon: Search },
@@ -235,8 +235,10 @@ export function CustomerLayout({ children, hideBottomNav = false }: { children: 
               <Link
                 key={item.to}
                 to={item.to}
-                className={`flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
-                  active ? 'text-[#E66A35]' : 'text-slate-500 hover:text-[#101D35]'
+                className={`flex flex-col items-center justify-center gap-0.5 my-1.5 rounded-xl text-[11px] font-semibold transition-colors ${
+                  active
+                    ? 'text-[#E66A35] bg-[#E66A35]/10'
+                    : 'text-slate-500 hover:text-[#101D35]'
                 }`}
               >
                 <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 2} />

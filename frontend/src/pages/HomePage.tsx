@@ -29,20 +29,18 @@ export function HomePage() {
       {/* Mobile Hero: Pure full-fit 16:9 Video with Zero Text */}
       <section className="md:hidden bg-[#101D35] overflow-hidden">
         <video
+          src="/videos/hero-cab.mp4"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
-          poster="/images/innova-crysta.jpg"
-          className="w-full aspect-video object-cover block"
-        >
-          <source src="/videos/hero-cab.mp4" type="video/mp4" />
-        </video>
+          preload="auto"
+          className="w-full aspect-video object-cover block bg-[#101D35]"
+        />
       </section>
 
       {/* Mobile Search Widget directly below hero video */}
-      <section className="md:hidden px-4 pt-">
+      <section className="md:hidden px-4 pt-4">
         <BookingSearchWidget />
       </section>
 
@@ -50,16 +48,14 @@ export function HomePage() {
       <section className="hidden md:block relative bg-[#101D35] text-white overflow-hidden">
         <div className="absolute inset-0">
           <video
+            src="/videos/hero-cab.mp4"
             autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
-            poster="/images/innova-crysta.jpg"
-            className="w-full h-full object-cover object-center opacity-50"
-          >
-            <source src="/videos/hero-cab.mp4" type="video/mp4" />
-          </video>
+            preload="auto"
+            className="w-full h-full object-cover object-center opacity-50 bg-[#101D35]"
+          />
           <div className="absolute inset-0 bg-[#101D35]/65" />
         </div>
 
